@@ -1,0 +1,53 @@
+---
+- name: Open OpenSearch ports permanently
+  become: yes
+  ansible.posix.firewalld:
+    port: "{{ item }}"
+    state: enabled
+    permanent: true
+    immediate: true
+  loop:
+    - 9200/tcp
+    - 9300/tcp
+
+- name: Set vm.max_map_count
+  become: yes
+  sysctl:
+    name: vm.max_map_count
+    value: "{{ opensearch_vm_max_map_count }}"
+    state: present
+    reload: true
+  tags: tune
+
+- name: Ensure OpenSearch directory exists
+  become: yes
+  ansible.builtin.file:
+    path: /opt/opensearch
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Deploy OpenSearch configuration template
+  become: yes
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: /opt/opensearch/docker-compose.yml
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Enable and start the Podman service
+  become: yes
+  ansible.builtin.systemd_service:
+    name: podman.socket
+    enabled: yes
+    state: started
+
+- name: Docker compose up
+  become: yes
+  ansible.builtin.command:
+    cmd: docker compose up -d
+    chdir: /opt/opensearch
+  tags:
+    - up

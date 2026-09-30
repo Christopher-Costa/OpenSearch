@@ -1,0 +1,21 @@
+---
+- name: Deploy internal CA certificates and update trust store
+  hosts: opensearch, dashboards
+  become: yes
+  tasks:
+    - name: Copy CA certificates to anchors directory
+      ansible.builtin.copy:
+        src: files/ca/{{ item }}
+        dest: /etc/pki/ca-trust/source/anchors/{{ item }}
+        owner: root
+        group: root
+        mode: '0644'
+      loop:
+        - ca.cert.pem
+        - signing.cert.pem
+      register: copy_ca_certs
+
+    - name: Update the CA trust store bundle
+      ansible.builtin.command:
+        cmd: update-ca-trust extract
+      when: copy_ca_certs is changed

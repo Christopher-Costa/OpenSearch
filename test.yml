@@ -1,0 +1,7 @@
+---
+- name: Test
+  hosts: all
+  gather_facts: no
+  tasks:
+    - debug:
+        msg: "{{ groups['data'] }}"

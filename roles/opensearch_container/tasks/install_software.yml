@@ -1,0 +1,51 @@
+---
+- name: Check installed PGP keys (RPM)
+  become: yes
+  shell: rpm -q --queryformat "%{SUMMARY}\n" gpg-pubkey
+  register: rpm_query_opensearch
+  tags: install
+
+- name: Check installed PGP keys (GPG)
+  become: yes
+  shell: gpg --list-keys
+  register: pgp_query_opensearch
+  tags: install
+
+- name: Check installed RPM packages
+  become: yes
+  shell: rpm -qa
+  register: rpm_package_query_opensearch
+  tags: install
+
+- name: Allow SHA-1 signed packages
+  become: yes
+  shell: update-crypto-policies --set DEFAULT:SHA1
+  when: not "OpenSearch project" in rpm_query_opensearch.stdout or not opensearch_rpm_package_name in rpm_package_query_opensearch.stdout
+  tags: install
+
+- name: Import OpenSearch PGP Key (RPM)
+  become: yes
+  shell: rpm --import https://artifacts.opensearch.org/publickeys/opensearch.pgp
+  when: not "OpenSearch project" in rpm_query_opensearch.stdout
+  tags: install
+
+- name: Import OpenSearch PGP Key (GPG)
+  become: yes
+  shell: curl -sSL https://artifacts.opensearch.org/publickeys/opensearch.pgp | gpg --import -
+  when: not "OpenSearch project" in pgp_query_opensearch.stdout
+  tags: install
+
+- name: Install RPM
+  become: yes
+  dnf:
+    name: https://artifacts.opensearch.org/releases/bundle/opensearch/{{opensearch_version}}/opensearch-{{ opensearch_version }}-linux-x64.rpm 
+  environment:
+    OPENSEARCH_INIITAL_ADMIN_PASSWORD: "{{ opensearch_admin_password }}"
+  when: not opensearch_rpm_package_name in rpm_package_query_opensearch.stdout
+  tags: install
+
+- name: Revert to Default crypto policy
+  become: yes
+  shell: update-crypto-policies --set DEFAULT
+  when: not "OpenSearch project" in rpm_query_opensearch.stdout or not opensearch_rpm_package_name in rpm_package_query_opensearch.stdout
+  tags: install

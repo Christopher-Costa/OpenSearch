@@ -1,0 +1,7 @@
+---
+- name: Install OpenSearch Cluster
+  gather_facts: no
+  hosts: opensearch
+  serial: 10
+  roles:
+    - opensearch_server

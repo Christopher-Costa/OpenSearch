@@ -1,0 +1,104 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 4102 (0x1006)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=US, ST=North Carolina, L=Apex, O=Costa Family, OU=Lab, CN=signing.costa.lab
+        Validity
+            Not Before: Sep 27 23:10:35 2026 GMT
+            Not After : Sep 22 23:10:35 2046 GMT
+        Subject: C=US, ST=North Carolina, L=Apex, O=Costa Family, OU=Lab, CN=os-search-01.costa.lab
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:9d:0d:c4:1b:7f:23:78:fd:64:6b:25:6a:21:cb:
+                    bc:c4:98:06:e5:4b:e5:72:07:3e:76:19:28:03:21:
+                    35:99:99:a1:8d:85:3f:3e:a4:92:00:26:93:60:21:
+                    2c:6f:f9:ec:0a:de:0b:93:bd:56:3f:3b:11:b2:d8:
+                    9a:44:78:3b:86:a8:97:6f:c6:9d:63:ab:e6:36:9b:
+                    08:c7:e4:2f:9a:b6:21:80:72:09:9a:77:a9:4d:50:
+                    75:53:d0:87:da:93:01:b5:f7:02:56:ca:ba:11:63:
+                    8c:22:0d:2a:c6:6b:d5:ad:f6:79:90:50:bb:e3:ba:
+                    a4:4e:fc:51:7a:7c:84:75:70:a7:9f:ab:7c:95:fa:
+                    ff:20:57:36:99:79:19:76:73:f6:2c:e7:9d:b0:2b:
+                    10:2e:74:62:9e:8c:68:4f:6f:90:ce:0b:4b:43:ce:
+                    09:92:48:45:ce:64:4a:48:a0:d3:47:f7:f5:1c:fe:
+                    19:eb:81:7c:6e:c6:99:d3:d2:e6:2b:10:16:0a:6a:
+                    0d:b6:f7:55:de:78:2c:b2:14:16:28:ef:1d:32:45:
+                    a4:f9:c1:80:80:f1:80:a3:51:57:1b:bf:1b:1e:88:
+                    b4:ca:01:2a:eb:8d:e2:41:a2:4b:f0:c2:16:c8:ca:
+                    9c:10:6a:84:6d:64:61:5f:df:8a:f6:79:35:eb:e5:
+                    97:fb
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:os-search-01.costa.lab, IP Address:10.255.2.6
+            X509v3 Subject Key Identifier: 
+                E2:C2:E9:47:6A:1D:17:30:BE:2E:F6:2C:82:B9:C8:04:11:39:63:EF
+            X509v3 Authority Key Identifier: 
+                6E:E8:08:BD:FC:B3:2D:23:85:0D:10:7A:A0:D2:2D:FD:38:F8:3C:AF
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        06:a6:fe:4b:65:0f:e0:3c:b9:78:f6:27:fd:b5:55:28:25:42:
+        d1:72:ec:99:e8:bf:6a:89:3c:c7:c9:1a:b4:4a:6f:e9:74:df:
+        54:6c:f7:23:56:db:ac:a3:8c:d2:ef:9c:04:76:34:6f:8a:02:
+        f2:79:e8:dc:1f:f7:89:6c:dc:b8:d9:fd:5b:34:eb:00:89:1f:
+        e4:75:99:93:3d:39:ed:5f:77:0a:5e:24:5f:51:fa:82:59:54:
+        bc:02:fe:d3:aa:9d:ff:10:d3:4d:dc:48:91:04:0d:7c:7c:69:
+        a6:0e:69:49:8f:09:df:5d:9f:5a:79:c9:d9:a6:84:e1:1a:05:
+        c4:ad:2a:9c:c0:0f:32:be:80:46:36:f9:75:30:33:9a:88:95:
+        34:0f:88:2b:7e:fa:7e:ee:ec:c8:bf:ce:10:d5:f4:48:85:0c:
+        07:d1:35:c6:1b:cb:be:24:e5:3e:25:6e:60:25:0d:ca:bb:ee:
+        94:06:b5:d5:9d:b4:86:be:c4:ca:3a:f4:60:f7:ab:83:7e:f5:
+        49:da:be:71:d5:94:41:4b:54:e2:80:93:52:d2:c5:a5:1b:71:
+        84:cc:ba:8f:57:2f:52:db:47:64:f0:95:0c:1e:87:cc:56:51:
+        97:2b:6b:93:51:17:b6:e3:58:b0:c9:0f:59:92:cf:1b:66:6a:
+        19:ad:ee:5a:55:dd:39:f5:ee:0e:78:83:92:04:51:cd:c7:9b:
+        30:73:e0:fc:e7:80:26:a6:b0:0e:65:18:d2:84:54:fe:a8:19:
+        a9:32:d3:b8:cc:28:68:a1:40:dd:05:50:26:c1:ce:3b:0f:f0:
+        71:5a:8f:7e:21:95:c1:d3:74:d1:38:eb:40:44:7f:06:8d:5d:
+        b2:53:00:41:58:66:34:8a:75:5c:69:f0:c0:14:19:2c:4a:59:
+        4e:73:a4:4c:c6:72:51:5c:48:75:33:cb:2c:57:fa:6a:04:7e:
+        d8:72:b8:84:35:56:c0:68:53:a4:5f:e5:d6:14:39:64:c7:52:
+        c6:61:f6:49:0a:e1:62:6c:98:3d:a8:f6:44:59:44:a6:12:2b:
+        e3:05:fd:40:21:61:83:84:43:99:a0:ee:a5:dd:fb:b2:04:57:
+        ae:a9:a8:91:8c:02:44:08:11:3c:11:86:81:03:d2:95:cf:82:
+        29:00:7e:d6:8c:a8:c0:81:4b:2d:5f:7c:ed:8e:6c:18:82:bd:
+        d4:d3:d8:76:e8:d2:45:bb:89:eb:fc:f4:50:64:46:bd:34:ba:
+        1a:4c:59:e8:d5:7c:60:1e:72:11:87:b9:71:25:5f:d8:9d:06:
+        00:4f:01:3e:28:c4:32:f6:c3:64:e4:26:67:e1:c8:5c:4c:93:
+        e6:4d:3a:9f:5d:f4:f2:ae
+-----BEGIN CERTIFICATE-----
+MIIFCTCCAvGgAwIBAgICEAYwDQYJKoZIhvcNAQELBQAwdjELMAkGA1UEBhMCVVMx
+FzAVBgNVBAgMDk5vcnRoIENhcm9saW5hMQ0wCwYDVQQHDARBcGV4MRUwEwYDVQQK
+DAxDb3N0YSBGYW1pbHkxDDAKBgNVBAsMA0xhYjEaMBgGA1UEAwwRc2lnbmluZy5j
+b3N0YS5sYWIwHhcNMjYwOTI3MjMxMDM1WhcNNDYwOTIyMjMxMDM1WjB7MQswCQYD
+VQQGEwJVUzEXMBUGA1UECAwOTm9ydGggQ2Fyb2xpbmExDTALBgNVBAcMBEFwZXgx
+FTATBgNVBAoMDENvc3RhIEZhbWlseTEMMAoGA1UECwwDTGFiMR8wHQYDVQQDDBZv
+cy1zZWFyY2gtMDEuY29zdGEubGFiMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIB
+CgKCAQEAnQ3EG38jeP1kayVqIcu8xJgG5Uvlcgc+dhkoAyE1mZmhjYU/PqSSACaT
+YCEsb/nsCt4Lk71WPzsRstiaRHg7hqiXb8adY6vmNpsIx+QvmrYhgHIJmnepTVB1
+U9CH2pMBtfcCVsq6EWOMIg0qxmvVrfZ5kFC747qkTvxRenyEdXCnn6t8lfr/IFc2
+mXkZdnP2LOedsCsQLnRinoxoT2+QzgtLQ84JkkhFzmRKSKDTR/f1HP4Z64F8bsaZ
+09LmKxAWCmoNtvdV3ngsshQWKO8dMkWk+cGAgPGAo1FXG78bHoi0ygEq643iQaJL
+8MIWyMqcEGqEbWRhX9+K9nk16+WX+wIDAQABo4GbMIGYMA4GA1UdDwEB/wQEAwIF
+oDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwJwYDVR0RBCAwHoIWb3Mt
+c2VhcmNoLTAxLmNvc3RhLmxhYocECv8CBjAdBgNVHQ4EFgQU4sLpR2odFzC+LvYs
+grnIBBE5Y+8wHwYDVR0jBBgwFoAUbugIvfyzLSOFDRB6oNIt/Tj4PK8wDQYJKoZI
+hvcNAQELBQADggIBAAam/ktlD+A8uXj2J/21VSglQtFy7Jnov2qJPMfJGrRKb+l0
+31Rs9yNW26yjjNLvnAR2NG+KAvJ56Nwf94ls3LjZ/Vs06wCJH+R1mZM9Oe1fdwpe
+JF9R+oJZVLwC/tOqnf8Q003cSJEEDXx8aaYOaUmPCd9dn1p5ydmmhOEaBcStKpzA
+DzK+gEY2+XUwM5qIlTQPiCt++n7u7Mi/zhDV9EiFDAfRNcYby74k5T4lbmAlDcq7
+7pQGtdWdtIa+xMo69GD3q4N+9UnavnHVlEFLVOKAk1LSxaUbcYTMuo9XL1LbR2Tw
+lQweh8xWUZcra5NRF7bjWLDJD1mSzxtmahmt7lpV3Tn17g54g5IEUc3HmzBz4Pzn
+gCamsA5lGNKEVP6oGaky07jMKGihQN0FUCbBzjsP8HFaj34hlcHTdNE460BEfwaN
+XbJTAEFYZjSKdVxp8MAUGSxKWU5zpEzGclFcSHUzyyxX+moEfthyuIQ1VsBoU6Rf
+5dYUOWTHUsZh9kkK4WJsmD2o9kRZRKYSK+MF/UAhYYOEQ5mg7qXd+7IEV66pqJGM
+AkQIETwRhoED0pXPgikAftaMqMCBSy1ffO2ObBiCvdTT2Hbo0kW7iev89FBkRr00
+uhpMWejVfGAechGHuXElX9idBgBPAT4oxDL2w2TkJmfhyFxMk+ZNOp9d9PKu
+-----END CERTIFICATE-----

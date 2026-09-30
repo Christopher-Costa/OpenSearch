@@ -1,0 +1,8 @@
+---
+- hosts: dashboards
+  tasks:
+    - debug: 
+        msg: |-
+          {% for host in (groups['opensearch'] + groups['dashboards']) %}
+          {{ '%-15s %-20s %s' | format(hostvars[host]['ip_address'], host | split('.') | first, host) }}
+          {% endfor %}

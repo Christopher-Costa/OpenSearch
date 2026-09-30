@@ -1,0 +1,18 @@
+---
+- name: Install opensearch-{{ opensearch_major_version }}.x.repo
+  become: yes
+  shell: >-
+    curl -SL 
+    https://artifacts.opensearch.org/releases/bundle/opensearch/{{ opensearch_major_version }}.x/opensearch-{{ opensearch_major_version }}.x.repo 
+    -o /etc/yum.repos.d/opensearch-{{ opensearch_major_version }}.x.repo
+  args:
+    creates: /etc/yum.repos.d/opensearch-{{ opensearch_major_version }}.x.repo
+  tags: install
+
+- name: Install RPM
+  become: yes
+  dnf:
+    name: opensearch-{{ opensearch_version }}-{{ opensearch_package_release_number }}
+  environment:
+    OPENSEARCH_INIITAL_ADMIN_PASSWORD: "{{ opensearch_admin_password }}"
+  tags: install

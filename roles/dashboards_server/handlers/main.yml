@@ -1,0 +1,7 @@
+- name: Restart Opensearch Dashboards
+  become: yes
+  listen: restart_dashboards
+  ansible.builtin.systemd:
+    name: opensearch-dashboards
+    state: restarted
+    daemon_reload: yes

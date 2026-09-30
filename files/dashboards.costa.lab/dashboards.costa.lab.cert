@@ -1,0 +1,104 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 4104 (0x1008)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=US, ST=North Carolina, L=Apex, O=Costa Family, OU=Lab, CN=signing.costa.lab
+        Validity
+            Not Before: Sep 29 14:22:31 2026 GMT
+            Not After : Sep 24 14:22:31 2046 GMT
+        Subject: C=US, ST=North Carolina, L=Apex, O=Costa Family, OU=Lab, CN=dashboards.costa.lab
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:d8:32:79:59:6d:c6:d1:b5:1a:16:50:6e:cb:25:
+                    dc:a5:2f:ed:d6:d2:6a:c5:a2:81:c3:5f:ce:14:f8:
+                    c5:7b:b7:75:2e:2b:3f:a0:58:ba:2f:ba:11:a2:dc:
+                    ce:0a:0f:b0:4f:35:cb:14:13:96:00:c8:d4:3f:bf:
+                    fc:51:3e:80:a4:51:f5:d1:d5:eb:94:8c:b4:55:72:
+                    ce:a1:94:8f:d8:5f:02:f9:d0:f6:30:9e:43:85:92:
+                    92:95:f4:fe:43:1d:24:0e:db:e2:2f:e9:b4:8b:25:
+                    73:1b:00:03:f5:d3:96:7a:ab:5f:33:cf:c5:c3:6b:
+                    04:fc:95:4b:2d:7c:45:45:83:92:ec:47:ba:6f:00:
+                    09:ee:9e:d3:da:31:8c:8b:25:13:32:b3:f4:7a:36:
+                    0c:01:2a:63:40:7d:4a:05:c9:ec:5e:6b:73:e5:7a:
+                    0f:fe:9a:c3:26:d2:19:a0:67:48:56:2a:0a:b2:01:
+                    00:79:57:01:a4:2e:ea:72:60:95:e5:58:1e:46:e1:
+                    f8:66:1b:fb:ba:d7:16:e3:8b:f5:5d:99:5a:3d:62:
+                    b6:e6:ef:91:98:46:a6:74:dd:a9:ee:3e:b1:d9:04:
+                    7d:36:19:fd:ce:fd:b3:13:01:c1:28:cb:64:3d:f8:
+                    61:39:9f:55:72:91:02:1d:07:73:3c:e0:af:59:86:
+                    e7:31
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Alternative Name: 
+                DNS:dashboards.costa.lab, IP Address:10.255.2.10
+            X509v3 Subject Key Identifier: 
+                C4:61:42:94:F5:60:02:AE:AA:96:74:0B:DF:4A:27:D8:60:EA:E1:5B
+            X509v3 Authority Key Identifier: 
+                6E:E8:08:BD:FC:B3:2D:23:85:0D:10:7A:A0:D2:2D:FD:38:F8:3C:AF
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        55:6f:a1:4b:d2:cc:0b:65:85:6c:d8:57:cf:7d:f8:33:bc:4b:
+        2a:8e:62:de:19:3d:a5:a3:e8:4b:ec:21:7f:02:5c:27:6c:ef:
+        e2:6c:35:26:e6:70:d9:36:63:00:30:a9:a8:9d:70:18:1e:af:
+        b9:4e:c0:ea:19:92:69:2c:38:b1:38:6c:fb:eb:73:ea:41:86:
+        c1:d9:6c:ff:24:69:78:29:fb:70:76:50:8a:dc:7f:30:aa:e1:
+        24:82:cf:4f:ad:36:22:aa:a3:9d:9a:eb:7d:37:14:25:8e:9a:
+        d4:a4:00:ba:56:e2:80:e6:0e:da:d0:9e:e7:a7:09:8f:fe:25:
+        e3:03:06:06:50:f7:d6:4c:a4:a7:a0:27:07:ec:05:50:27:b4:
+        1a:2d:60:3a:79:f5:c4:ce:57:73:19:6b:01:77:0d:31:e2:f8:
+        9a:5a:95:20:f6:cb:fe:9f:5d:cb:52:cf:b5:76:5b:8f:8e:e6:
+        d9:7d:d1:3a:49:cb:26:32:07:4d:25:3f:47:21:ab:78:51:ee:
+        b3:fc:31:21:5c:84:d9:22:ab:f5:2c:f3:53:a1:f8:8c:dd:ce:
+        fc:c4:fe:b5:fb:c4:7d:d1:34:17:9e:0b:f7:9e:99:09:25:ba:
+        06:e2:04:8a:2e:c1:bb:6b:f1:06:20:02:a7:69:ad:6c:a8:36:
+        ff:54:33:db:01:69:75:91:cc:cf:2e:1a:33:25:9a:39:6c:60:
+        89:04:35:4c:51:5b:87:55:73:e2:35:d4:84:34:ef:ba:7a:a3:
+        3f:b3:e6:17:b1:2b:68:ed:cf:cb:3e:b8:9b:00:dc:07:37:7d:
+        b2:70:14:1c:9a:b5:f7:f5:4e:84:a9:c8:b8:c5:d6:c3:bd:6d:
+        fb:69:0d:7a:a6:47:ec:82:c3:fb:95:e5:01:c0:fd:27:cb:56:
+        8f:5a:3c:06:55:30:ee:4a:bb:13:b9:4c:24:c1:e7:a7:e5:b8:
+        1f:09:29:93:2b:a2:42:88:d0:6d:d8:03:9c:bf:58:a3:a5:88:
+        7c:a9:8f:fb:7a:94:33:2f:ab:cd:df:83:54:71:79:f2:fb:1f:
+        e0:37:cf:3f:81:9d:23:5b:55:0e:c6:41:0a:73:af:c3:59:d8:
+        36:ab:79:97:fa:54:20:13:a2:8f:7c:43:eb:3d:9f:8e:6c:d5:
+        38:4a:84:3a:ac:c7:8b:ba:69:92:02:b4:ef:c1:a5:53:d5:95:
+        cb:f4:db:b3:38:b6:86:93:64:bf:6d:5a:2f:bb:e3:94:01:ed:
+        81:74:fb:06:09:c6:82:c0:cc:b2:df:e2:07:fc:67:e0:99:b6:
+        1b:72:bb:92:c8:1c:ae:db:6b:63:58:22:ab:85:8a:59:fe:bc:
+        82:db:7d:9d:bb:c2:3f:64
+-----BEGIN CERTIFICATE-----
+MIIFBTCCAu2gAwIBAgICEAgwDQYJKoZIhvcNAQELBQAwdjELMAkGA1UEBhMCVVMx
+FzAVBgNVBAgMDk5vcnRoIENhcm9saW5hMQ0wCwYDVQQHDARBcGV4MRUwEwYDVQQK
+DAxDb3N0YSBGYW1pbHkxDDAKBgNVBAsMA0xhYjEaMBgGA1UEAwwRc2lnbmluZy5j
+b3N0YS5sYWIwHhcNMjYwOTI5MTQyMjMxWhcNNDYwOTI0MTQyMjMxWjB5MQswCQYD
+VQQGEwJVUzEXMBUGA1UECAwOTm9ydGggQ2Fyb2xpbmExDTALBgNVBAcMBEFwZXgx
+FTATBgNVBAoMDENvc3RhIEZhbWlseTEMMAoGA1UECwwDTGFiMR0wGwYDVQQDDBRk
+YXNoYm9hcmRzLmNvc3RhLmxhYjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoC
+ggEBANgyeVltxtG1GhZQbssl3KUv7dbSasWigcNfzhT4xXu3dS4rP6BYui+6EaLc
+zgoPsE81yxQTlgDI1D+//FE+gKRR9dHV65SMtFVyzqGUj9hfAvnQ9jCeQ4WSkpX0
+/kMdJA7b4i/ptIslcxsAA/XTlnqrXzPPxcNrBPyVSy18RUWDkuxHum8ACe6e09ox
+jIslEzKz9Ho2DAEqY0B9SgXJ7F5rc+V6D/6awybSGaBnSFYqCrIBAHlXAaQu6nJg
+leVYHkbh+GYb+7rXFuOL9V2ZWj1itubvkZhGpnTdqe4+sdkEfTYZ/c79sxMBwSjL
+ZD34YTmfVXKRAh0Hczzgr1mG5zECAwEAAaOBmTCBljAOBgNVHQ8BAf8EBAMCBaAw
+HQYDVR0lBBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMCUGA1UdEQQeMByCFGRhc2hi
+b2FyZHMuY29zdGEubGFihwQK/wIKMB0GA1UdDgQWBBTEYUKU9WACrqqWdAvfSifY
+YOrhWzAfBgNVHSMEGDAWgBRu6Ai9/LMtI4UNEHqg0i39OPg8rzANBgkqhkiG9w0B
+AQsFAAOCAgEAVW+hS9LMC2WFbNhXz334M7xLKo5i3hk9paPoS+whfwJcJ2zv4mw1
+JuZw2TZjADCpqJ1wGB6vuU7A6hmSaSw4sThs++tz6kGGwdls/yRpeCn7cHZQitx/
+MKrhJILPT602IqqjnZrrfTcUJY6a1KQAulbigOYO2tCe56cJj/4l4wMGBlD31kyk
+p6AnB+wFUCe0Gi1gOnn1xM5XcxlrAXcNMeL4mlqVIPbL/p9dy1LPtXZbj47m2X3R
+OknLJjIHTSU/RyGreFHus/wxIVyE2SKr9SzzU6H4jN3O/MT+tfvEfdE0F54L956Z
+CSW6BuIEii7Bu2vxBiACp2mtbKg2/1Qz2wFpdZHMzy4aMyWaOWxgiQQ1TFFbh1Vz
+4jXUhDTvunqjP7PmF7EraO3Pyz64mwDcBzd9snAUHJq19/VOhKnIuMXWw71t+2kN
+eqZH7ILD+5XlAcD9J8tWj1o8BlUw7kq7E7lMJMHnp+W4HwkpkyuiQojQbdgDnL9Y
+o6WIfKmP+3qUMy+rzd+DVHF58vsf4DfPP4GdI1tVDsZBCnOvw1nYNqt5l/pUIBOi
+j3xD6z2fjmzVOEqEOqzHi7ppkgK078GlU9WVy/Tbszi2hpNkv21aL7vjlAHtgXT7
+BgnGgsDMst/iB/xn4Jm2G3K7ksgcrttrY1giq4WKWf68gtt9nbvCP2Q=
+-----END CERTIFICATE-----

@@ -1,0 +1,101 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 4096 (0x1000)
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C=US, ST=North Carolina, L=Apex, O=Costa Family, OU=Lab, CN=signing.costa.lab
+        Validity
+            Not Before: Sep 27 22:38:47 2026 GMT
+            Not After : Sep 22 22:38:47 2046 GMT
+        Subject: C=US, ST=North Carolina, L=Apex, O=Costa Family, OU=Lab, CN=opensearch-admin
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:cf:a9:c9:be:4f:db:e4:50:fe:a1:15:aa:20:f0:
+                    9a:c1:7d:52:4c:7b:6d:f6:10:c8:98:94:a7:df:03:
+                    88:80:34:6f:28:f0:6b:4f:08:57:8b:d4:5c:1e:ec:
+                    f8:49:45:a5:37:5f:12:3e:39:cb:3e:54:a3:4e:14:
+                    23:4c:ed:76:6f:d5:d6:32:19:22:e3:9c:ec:cc:d6:
+                    6d:c2:1a:5b:02:bd:ed:82:86:fb:d8:f6:85:56:96:
+                    7d:b7:1f:36:58:ca:32:88:9b:22:d8:3d:ff:3c:12:
+                    f4:07:68:11:9f:55:d2:ae:1c:59:50:c4:48:c8:94:
+                    0a:e1:2a:ba:99:4c:36:a7:59:9e:bd:02:09:fa:86:
+                    6a:1a:db:7f:ae:0f:5a:4f:d7:d2:14:cb:78:9b:ae:
+                    04:15:db:32:8c:de:61:fa:9c:cc:0e:53:f6:66:34:
+                    c4:0a:e5:43:f8:0a:e7:cb:c3:28:df:af:b4:5c:6f:
+                    bd:43:bd:d9:0d:7e:99:7f:f0:f7:ff:b2:f7:54:10:
+                    20:85:1c:af:0f:62:d3:67:0a:fc:22:17:02:cc:e0:
+                    41:8b:ce:44:cc:c9:d4:7c:eb:4b:3c:f9:84:5e:32:
+                    07:e3:1c:b9:d9:a2:37:30:98:4d:94:f9:9f:0a:ea:
+                    45:b8:c6:d2:4b:bc:15:05:66:05:10:c4:94:0b:41:
+                    02:bf
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Key Usage: critical
+                Digital Signature, Key Encipherment
+            X509v3 Extended Key Usage: 
+                TLS Web Server Authentication, TLS Web Client Authentication
+            X509v3 Subject Key Identifier: 
+                39:ED:85:79:0D:EF:09:06:18:49:5A:35:6D:FC:17:E6:BF:A7:5A:D9
+            X509v3 Authority Key Identifier: 
+                6E:E8:08:BD:FC:B3:2D:23:85:0D:10:7A:A0:D2:2D:FD:38:F8:3C:AF
+    Signature Algorithm: sha256WithRSAEncryption
+    Signature Value:
+        26:e1:a7:80:2a:3c:e7:3a:1a:1d:0d:81:96:23:0d:1e:83:4c:
+        a5:b7:81:dd:b2:e8:a0:2f:f3:d7:e5:9a:0c:ef:87:fc:a7:3b:
+        1c:a0:6c:43:a7:66:39:87:e1:cb:2e:ca:76:87:2e:d9:8f:33:
+        3d:af:d1:e3:5c:4f:3f:50:8b:c4:bf:f1:e2:d8:eb:61:b4:dd:
+        d2:6b:f8:52:63:0f:38:3f:f3:e9:19:18:1e:7c:86:c0:41:6a:
+        72:5a:56:f5:0a:d6:57:e6:fc:94:d1:6c:cf:2f:fb:36:01:7f:
+        20:61:b6:ae:a2:bf:0d:3a:0d:e3:ec:aa:62:e3:15:dd:8e:1c:
+        53:0e:43:0a:8e:92:94:59:20:c9:d4:08:59:53:04:43:c3:03:
+        63:13:cd:5a:bd:fa:56:12:22:55:3a:8f:6e:5b:5b:82:4a:d4:
+        c6:1f:0b:ef:2e:d6:05:cb:4e:e6:d3:0e:c0:05:25:2f:cf:03:
+        58:b3:90:e0:b7:fc:cc:97:96:95:76:3a:f1:ae:73:71:57:6e:
+        e2:f0:23:55:55:93:70:63:51:a8:7d:88:be:12:d9:72:63:19:
+        e8:62:d6:9d:b3:ad:e7:71:08:2c:74:e4:10:96:ae:c0:6f:42:
+        9d:1f:df:2f:ee:11:0c:0d:a4:3a:4d:5e:c8:1c:e4:1e:5b:03:
+        c0:c7:44:42:87:37:2d:44:01:52:14:1a:68:7f:96:c1:b1:06:
+        de:72:e6:e9:f2:b7:ae:4b:e6:fd:e5:36:13:ed:09:29:ee:4b:
+        76:eb:fe:39:ff:3f:dc:21:33:4b:b8:8c:8e:66:db:9e:4b:e5:
+        3a:4b:10:78:a7:43:cb:8c:e8:3a:6d:37:7d:79:f2:d6:fe:9c:
+        4d:f3:dc:99:7c:4c:21:d9:45:ab:cc:a2:0c:7c:c9:2f:1f:30:
+        68:93:5c:47:10:57:18:fa:af:e7:81:c8:30:ca:27:ef:d0:25:
+        1a:db:e2:45:9c:cf:0d:f0:d6:e6:30:bc:1d:8d:9a:9a:39:d3:
+        c6:66:c7:2a:0b:8b:ea:5c:a3:53:35:7c:3d:72:0c:8f:51:40:
+        92:90:d1:21:6e:6d:af:a5:10:4a:fb:09:d2:77:cb:40:48:eb:
+        e0:df:61:17:e2:aa:e5:75:e9:1f:32:46:b9:2c:0b:a6:9a:95:
+        08:d3:0c:85:e8:59:2b:dd:89:ae:fe:f9:ba:d9:9b:a8:65:7e:
+        47:d5:2e:21:46:f4:57:23:ed:0d:5f:3f:bc:cd:c7:83:b4:f3:
+        59:40:ba:0b:f8:34:48:b1:22:d7:d5:9e:17:ff:8d:89:2d:88:
+        23:a4:be:50:65:94:77:31:aa:58:7d:04:af:e3:47:fe:c7:49:
+        55:7e:e7:58:52:ea:db:aa
+-----BEGIN CERTIFICATE-----
+MIIE2DCCAsCgAwIBAgICEAAwDQYJKoZIhvcNAQELBQAwdjELMAkGA1UEBhMCVVMx
+FzAVBgNVBAgMDk5vcnRoIENhcm9saW5hMQ0wCwYDVQQHDARBcGV4MRUwEwYDVQQK
+DAxDb3N0YSBGYW1pbHkxDDAKBgNVBAsMA0xhYjEaMBgGA1UEAwwRc2lnbmluZy5j
+b3N0YS5sYWIwHhcNMjYwOTI3MjIzODQ3WhcNNDYwOTIyMjIzODQ3WjB1MQswCQYD
+VQQGEwJVUzEXMBUGA1UECAwOTm9ydGggQ2Fyb2xpbmExDTALBgNVBAcMBEFwZXgx
+FTATBgNVBAoMDENvc3RhIEZhbWlseTEMMAoGA1UECwwDTGFiMRkwFwYDVQQDDBBv
+cGVuc2VhcmNoLWFkbWluMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA
+z6nJvk/b5FD+oRWqIPCawX1STHtt9hDImJSn3wOIgDRvKPBrTwhXi9RcHuz4SUWl
+N18SPjnLPlSjThQjTO12b9XWMhki45zszNZtwhpbAr3tgob72PaFVpZ9tx82WMoy
+iJsi2D3/PBL0B2gRn1XSrhxZUMRIyJQK4Sq6mUw2p1mevQIJ+oZqGtt/rg9aT9fS
+FMt4m64EFdsyjN5h+pzMDlP2ZjTECuVD+Arny8Mo36+0XG+9Q73ZDX6Zf/D3/7L3
+VBAghRyvD2LTZwr8IhcCzOBBi85EzMnUfOtLPPmEXjIH4xy52aI3MJhNlPmfCupF
+uMbSS7wVBWYFEMSUC0ECvwIDAQABo3EwbzAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0l
+BBYwFAYIKwYBBQUHAwEGCCsGAQUFBwMCMB0GA1UdDgQWBBQ57YV5De8JBhhJWjVt
+/Bfmv6da2TAfBgNVHSMEGDAWgBRu6Ai9/LMtI4UNEHqg0i39OPg8rzANBgkqhkiG
+9w0BAQsFAAOCAgEAJuGngCo85zoaHQ2BliMNHoNMpbeB3bLooC/z1+WaDO+H/Kc7
+HKBsQ6dmOYfhyy7Kdocu2Y8zPa/R41xPP1CLxL/x4tjrYbTd0mv4UmMPOD/z6RkY
+HnyGwEFqclpW9QrWV+b8lNFszy/7NgF/IGG2rqK/DToN4+yqYuMV3Y4cUw5DCo6S
+lFkgydQIWVMEQ8MDYxPNWr36VhIiVTqPbltbgkrUxh8L7y7WBctO5tMOwAUlL88D
+WLOQ4Lf8zJeWlXY68a5zcVdu4vAjVVWTcGNRqH2IvhLZcmMZ6GLWnbOt53EILHTk
+EJauwG9CnR/fL+4RDA2kOk1eyBzkHlsDwMdEQoc3LUQBUhQaaH+WwbEG3nLm6fK3
+rkvm/eU2E+0JKe5Lduv+Of8/3CEzS7iMjmbbnkvlOksQeKdDy4zoOm03fXny1v6c
+TfPcmXxMIdlFq8yiDHzJLx8waJNcRxBXGPqv54HIMMon79AlGtviRZzPDfDW5jC8
+HY2amjnTxmbHKguL6lyjUzV8PXIMj1FAkpDRIW5tr6UQSvsJ0nfLQEjr4N9hF+Kq
+5XXpHzJGuSwLppqVCNMMhehZK92Jrv75utmbqGV+R9UuIUb0VyPtDV8/vM3Hg7Tz
+WUC6C/g0SLEi19WeF/+NiS2II6S+UGWUdzGqWH0Er+NH/sdJVX7nWFLq26o=
+-----END CERTIFICATE-----

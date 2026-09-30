@@ -1,0 +1,11 @@
+---
+- name: Install Opensearch Dashboards Configuration File
+  become: yes
+  template:
+    src:  templates/opensearch_dashboards.yml.j2
+    dest: /etc/opensearch-dashboards/opensearch_dashboards.yml
+    owner: opensearch-dashboards
+    group: opensearch-dashboards
+    mode: 0600
+  notify: restart_dashboards
+  tags: configure

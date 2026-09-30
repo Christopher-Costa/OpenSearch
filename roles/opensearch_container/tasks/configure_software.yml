@@ -1,0 +1,10 @@
+---
+- name: Install Opensearch Configuration File
+  become: yes
+  template:
+    src:  templates/opensearch.yml.j2
+    dest: /etc/opensearch/opensearch.yml
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  tags: configure

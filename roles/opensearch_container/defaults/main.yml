@@ -1,0 +1,11 @@
+###########################
+## Installation Settings ##
+###########################
+
+opensearch_version: 3.8.0
+
+###############################
+## Operating System Settings ##
+###############################
+
+opensearch_vm_max_map_count: 262144

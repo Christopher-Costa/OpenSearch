@@ -1,0 +1,9 @@
+---
+- include_tasks: tune_linux.yml
+  tags: tune
+
+- include_tasks: install_software.yml
+  tags: install
+
+- include_tasks: configure_software.yml
+  tags: configure

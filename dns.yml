@@ -1,0 +1,14 @@
+---
+- name: Reachability Test
+  hosts: opensearch, dashboards
+  gather_facts: no
+  tasks:
+    - name: Add a bunch of custom entries to /etc/hosts
+      blockinfile:
+        path: /etc/hosts
+        block: |-
+          {% for host in (groups['opensearch'] + groups['dashboards']) %}
+          {{ '%-15s %-20s %s' | format(hostvars[host]['ip_address'], host | split('.') | first, host) }}
+          {% endfor %}
+        state: present
+      become: true

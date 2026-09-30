@@ -1,0 +1,40 @@
+# ---------- Cluster ----------
+cluster.name: "{{ opensearch_cluster_name }}"
+
+# ---------- Node ----------
+node.name: "{{ inventory_hostname }}"
+node.roles: {{ hostvars[inventory_hostname]['node_roles'] | to_json }}
+
+# ---------- Network ---------- 
+network.host: "0.0.0.0"
+http.port: 9200
+
+# ---------- Discovery ----------
+discovery.seed_hosts: {{ groups['managers'] | to_json }}
+cluster.initial_master_nodes: {{ groups['managers'] | to_json }}
+
+# ---------- Resources ----------
+bootstrap.memory_lock: true
+
+# ---------- Security ----------
+plugins.security.disabled: false
+
+plugins.security.ssl.transport.pemcert_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.cert
+plugins.security.ssl.transport.pemkey_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.pkcs8.key
+plugins.security.ssl.transport.pemtrustedcas_filepath: /etc/pki/tls/certs/ca-bundle.crt
+
+plugins.security.ssl.http.enabled: true
+plugins.security.ssl.http.pemcert_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.cert
+plugins.security.ssl.http.pemkey_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.pkcs8.key
+plugins.security.ssl.http.pemtrustedcas_filepath: /etc/pki/tls/certs/ca-bundle.crt
+
+plugins.security.allow_default_init_securityindex: true
+plugins.security.authcz.admin_dn:
+  - 'CN=opensearch-admin,OU=Lab,O=Costa Family,L=Apex,ST=North Carolina,C=US'
+plugins.security.nodes_dn:
+  - 'CN=*.costa.lab,OU=Lab,O=Costa Family,L=Apex,ST=North Carolina,C=US'
+
+plugins.security.audit.type: internal_opensearch
+plugins.security.enable_snapshot_restore_privilege: true
+plugins.security.check_snapshot_restore_write_privileges: true
+plugins.security.restapi.roles_enabled: ["all_access", "security_rest_api_access"]

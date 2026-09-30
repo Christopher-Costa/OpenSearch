@@ -1,0 +1,24 @@
+---
+- name: Deploy internal CA certificates and update trust store
+  hosts: opensearch, dashboards
+  become: yes
+  tasks:
+    - name: Create files directory
+      delegate_to: localhost
+      file:
+        path: files/{{ inventory_hostname }}
+        owner: ansible
+        group: ansible
+        state: directory
+
+    - name: Fetch certificate files
+      delegate_to: certs.costa.lab
+      become: yes
+      fetch:
+        src: /home/ca/configs/{{ inventory_hostname }}/{{ item }}
+        dest: files/{{ inventory_hostname }}/
+        flat: yes
+      loop:
+        - "{{ inventory_hostname }}.cert"
+        - "{{ inventory_hostname }}.key"
+        - "{{ inventory_hostname }}.pkcs8.key"

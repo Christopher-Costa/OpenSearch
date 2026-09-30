@@ -1,0 +1,35 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:{{ opensearch_version }}
+    restart: unless-stopped
+    container_name: {{ inventory_hostname }}
+    environment:
+      - cluster.name={{ opensearch_cluster_name }}
+      - node.name={{ inventory_hostname }}
+      - node.roles={{ node_roles | join(',') }}
+      #- discovery.seed_hosts={{ groups['managers'] | join(',') }}
+      - discovery.seed_hosts={{ groups['managers'] | map('extract', hostvars, 'ip_address') | join(',') }}
+      - cluster.initial_cluster_manager_nodes={{ groups['managers'] | join(',') }}
+      - bootstrap.memory_lock=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g"
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD={{ opensearch_admin_password }}
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data # Creates volume called opensearch-data1 and mounts it to the container
+    ports:
+      - 9200:9200
+      - 9600:9600
+    networks:
+      - opensearch-net
+
+volumes:
+  opensearch-data:
+
+networks:
+  opensearch-net:

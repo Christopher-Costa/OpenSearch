@@ -1,0 +1,7 @@
+---
+- name: Install OpenSearch Cluster
+  gather_facts: no
+  hosts: dashboards
+  serial: 10
+  roles:
+    - dashboards_server

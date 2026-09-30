@@ -1,0 +1,22 @@
+---
+- include_tasks: tune_linux.yml
+  tags: tune
+
+- include_tasks: install_software.yml
+  tags: install
+
+- include_tasks: install_certificates.yml
+  tags: certs
+
+- include_tasks: configure_software.yml
+  tags: 
+   - configure
+   - users
+   - roles_mapping
+   - roles
+
+- include_tasks: start.yml
+  tags: start
+
+- include_tasks: update_users.yml
+  tags: update

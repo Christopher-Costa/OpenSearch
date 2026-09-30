@@ -1,0 +1,10 @@
+---
+- name: Reachability Test
+  hosts: opensearch
+  gather_facts: no
+  tasks:
+    - name: Docker compose down
+      become: yes
+      ansible.builtin.command:
+        cmd: docker compose down -v
+        chdir: /opt/opensearch

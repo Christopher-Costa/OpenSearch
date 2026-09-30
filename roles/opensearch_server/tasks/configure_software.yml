@@ -1,0 +1,50 @@
+---
+- name: Install Opensearch Configuration File
+  become: yes
+  template:
+    src:  templates/opensearch.yml.j2
+    dest: /etc/opensearch/opensearch.yml
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  notify: restart_opensearch
+  tags: configure
+
+- name: Install Opensearch internal_users.yml File
+  become: yes
+  template:
+    src:  templates/internal_users.yml.j2
+    dest: /etc/opensearch/opensearch-security/internal_users.yml
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  tags: 
+    - configure
+    - users
+
+- name: Install Opensearch roles_mapping.yml File
+  become: yes
+  template:
+    src:  templates/roles_mapping.yml.j2
+    dest: /etc/opensearch/opensearch-security/roles_mapping.yml
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  tags:
+    - configure
+    - roles_mapping
+
+- name: Create systemd Overrides Drop-in Directory
+  become: yes
+  file:
+    state: directory
+    path: /usr/lib/systemd/system/opensearch.service.d
+  tags: configure
+
+- name: Install systemd Overrides
+  become: yes
+  template:
+    src: systemd-override.conf.j2
+    dest: /usr/lib/systemd/system/opensearch.service.d/override.conf
+  notify: restart_opensearch
+  tags: configure
