@@ -1,0 +1,8 @@
+---
+- name: Install Certificate Authority
+  hosts: cert_authority
+  gather_facts: no
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - name: certificate/authority/install

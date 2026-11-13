@@ -1,0 +1,24 @@
+###########################
+## Installation Settings ##
+###########################
+
+opensearch_version: 3.9.0
+opensearch_major_version: "{{ opensearch_version | split('.') | first }}"
+opensearch_package_release_number: 1
+opensearch_app_directory: /etc/opensearch
+
+############################
+## S3 Repository Settings ##
+############################
+opensearch_aws_ec2_metadata_disabled: 'true'
+
+###############################
+## Operating System Settings ##
+###############################
+
+opensearch_vm_max_map_count: 262144
+opensearch_fs_file_max: 65536
+
+opensearch_user: opensearch
+opensearch_group: opensearch
+

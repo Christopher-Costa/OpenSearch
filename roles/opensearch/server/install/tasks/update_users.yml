@@ -1,0 +1,16 @@
+---
+- name: Update Internal Users
+  become: yes
+  run_once: yes
+  shell: >-
+    ./securityadmin.sh
+    -cd {{ opensearch_app_directory }}/opensearch-security/ 
+    -cacert /etc/pki/tls/certs/ca-bundle.crt
+    -cert {{ opensearch_app_directory }}/certs/opensearch-admin.cert
+    -key {{ opensearch_app_directory }}/certs/opensearch-admin.key
+    -icl -nhnv
+  args:
+    chdir: /usr/share/opensearch/plugins/opensearch-security/tools
+  environment:
+    OPENSEARCH_JAVA_HOME: /usr/share/opensearch/jdk
+  tags: update

@@ -1,0 +1,3 @@
+---
+dependencies:
+  - role: opensearch/snapshot/repository/s3/common

@@ -1,0 +1,6 @@
+all:
+  children:
+    minio:
+      hosts:
+        minio.costa.lab:
+          ip_address: 10.255.1.20

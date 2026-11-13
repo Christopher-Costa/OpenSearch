@@ -1,0 +1,3 @@
+---
+dependencies:
+  - role: opensearch/server/keystore/common

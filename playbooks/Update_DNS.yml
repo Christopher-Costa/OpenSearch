@@ -1,0 +1,20 @@
+---
+- name: Update /etc/hosts on All Hosts
+  hosts: opensearch, dashboards
+  vars:
+    update_localhost: yes
+  gather_facts: no
+  tasks:
+    - name: Add a Custom entries to /etc/hosts
+      become: yes
+      delegate_to: localhost
+      run_once: yes
+      blockinfile:
+        path: /etc/hosts
+        marker: "# {mark} ANSIBLE MANAGED OPENSEARCH PROJECT HOSTS"
+        block: |-
+          {% for host in ansible_play_batch %}
+          {{ '%-15s %-20s %s' | format(hostvars[host]['ip_address'], host | split('.') | first, host) }}
+          {% endfor %}
+        state: present
+      when: update_localhost | bool

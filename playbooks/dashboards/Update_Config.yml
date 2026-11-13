@@ -1,0 +1,8 @@
+---
+- name: Update OpenSearch Dashboards Configuration
+  gather_facts: no
+  hosts: dashboards
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - dashboards/server/configuration/update

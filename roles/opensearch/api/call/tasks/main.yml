@@ -1,0 +1,14 @@
+---
+- name: Issue OpenSearch API Call - {{ opensearch_api_method }} {{ opensearch_api_endpoint }}
+  ansible.builtin.uri:
+    url: "{{ opensearch_api_host }}/{{ opensearch_api_endpoint }}"
+    method: "{{ opensearch_api_method }}"
+    user: "{{ opensearch_api_user }}"
+    password: "{{ opensearch_api_password }}" 
+    force_basic_auth: yes
+    validate_certs: yes
+    body: "{{ opensearch_api_body | default(omit) }}"
+    body_format: "{{ 'json' if opensearch_api_body is defined else omit }}"
+    status_code: "{{ opensearch_api_status }}"
+  changed_when: opensearch_api_method in ['PUT', 'POST', 'DELETE']
+  register: opensearch_api_call

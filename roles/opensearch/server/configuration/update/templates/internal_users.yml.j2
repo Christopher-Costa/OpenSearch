@@ -1,0 +1,23 @@
+---
+# This is the internal user database
+# The hash value is a bcrypt hash and can be generated with plugin/tools/hash.sh
+
+_meta:
+  type: "internalusers"
+  config_version: 2
+
+# Define your internal users here
+
+admin:
+  hash: "{{ opensearch_admin_password | ansible.builtin.password_hash(hashtype='bcrypt') }}"
+  reserved: true
+  backend_roles:
+  - "admin"
+  description: "Admin User"
+
+{{ dashboards_username }}:
+  hash: "{{ dashboards_password | ansible.builtin.password_hash(hashtype='bcrypt') }}"
+  reserved: true
+  opendistro_security_roles:
+  - "kibana_server"
+  description: "OpenSearch Dashboards User"

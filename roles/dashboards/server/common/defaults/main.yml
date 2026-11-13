@@ -1,0 +1,18 @@
+###########################
+## Installation Settings ##
+###########################
+
+dashboards_version: 3.9.0
+dashboards_major_version: "{{ dashboards_version | split('.') | first }}"
+dashboards_package_release_number: 1
+dashboards_app_directory: /etc/opensearch-dashboards
+
+###############################
+## Operating System Settings ##
+###############################
+
+dashboards_user: opensearch-dashboards
+dashboards_group: opensearch-dashboards
+
+dashboards_server_port: 5601
+dashboards_server_host: 0.0.0.0

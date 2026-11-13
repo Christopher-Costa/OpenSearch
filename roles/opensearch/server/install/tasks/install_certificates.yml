@@ -1,0 +1,34 @@
+---
+- name: Create certs Directory
+  become: yes
+  file:
+    state: directory
+    path: "{{ opensearch_app_directory }}/certs"
+    owner: "{{ opensearch_user }}"
+    group: "{{ opensearch_group }}"
+  register: opensearch_cert_path
+  tags: certs
+    
+- name: Copy Certificate Files
+  become: yes
+  copy:
+    src: "{{ certificates_src_path }}/{{ inventory_hostname }}/{{ item }}"
+    dest: "{{ opensearch_cert_path.path }}/{{ item }}"
+    owner: "{{ opensearch_user }}"
+    group: "{{ opensearch_group }}"
+  loop:
+    - "{{ inventory_hostname }}.cert"
+    - "{{ inventory_hostname }}.key"
+  tags: certs
+
+- name: Copy opensearch-admin Certificate Files
+  become: yes
+  copy:
+    src: "{{ certificates_src_path }}/opensearch-admin/{{ item }}"
+    dest: "{{ opensearch_cert_path.path }}/{{ item }}"
+    owner: "{{ opensearch_user }}"
+    group: "{{ opensearch_group }}"
+  loop:
+    - opensearch-admin.cert
+    - opensearch-admin.key
+  tags: certs

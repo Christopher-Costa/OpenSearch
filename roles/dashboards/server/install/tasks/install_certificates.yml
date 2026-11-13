@@ -1,0 +1,22 @@
+---
+- name: Create certs Directory
+  become: yes
+  file:
+    state: directory
+    path: "{{ dashboards_app_directory }}/certs"
+    owner: "{{ dashboards_user }}"
+    group: "{{ dashboards_group }}"
+  register: dashboards_cert_path
+  tags: certs
+    
+- name: Copy Certificate Files
+  become: yes
+  copy:
+    src: "{{ certificates_src_path }}/{{ inventory_hostname }}/{{ item }}"
+    dest: "{{ dashboards_cert_path.path }}/{{ item }}"
+    owner: "{{ dashboards_user }}"
+    group: "{{ dashboards_group }}"
+  loop:
+    - "{{ inventory_hostname }}.cert"
+    - "{{ inventory_hostname }}.key"
+  tags: certs

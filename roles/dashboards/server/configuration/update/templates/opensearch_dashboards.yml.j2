@@ -1,0 +1,20 @@
+---
+server.port: {{ dashboards_server_port }}
+server.host: "{{ dashboards_server_host }}"
+server.name: "{{ inventory_hostname }}"
+
+opensearch.hosts: {{ groups['data'] | map('extract', hostvars, 'opensearch_host_url') | to_json }}
+opensearch.username: "{{ dashboards_username }}"
+opensearch.password: "{{ dashboards_password }}"
+
+server.ssl.enabled: true
+server.ssl.certificate: /etc/opensearch-dashboards/certs/{{ inventory_hostname }}.cert
+server.ssl.key: /etc/opensearch-dashboards/certs/{{ inventory_hostname }}.key
+
+opensearch.ssl.certificate: /etc/opensearch-dashboards/certs/{{ inventory_hostname }}.cert
+opensearch.ssl.key: /etc/opensearch-dashboards/certs/{{ inventory_hostname }}.key
+opensearch.ssl.certificateAuthorities: [ "/etc/pki/tls/certs/ca-bundle.crt" ]
+opensearch.ssl.verificationMode: none
+
+opensearch.requestHeadersWhitelist: [authorization, securitytenant]
+

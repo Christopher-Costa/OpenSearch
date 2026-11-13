@@ -1,0 +1,30 @@
+---
+- name: Check Installed Packages
+  shell: >-
+    rpm -qa opensearch 
+    | grep -i opensearch-{{ opensearch_version }}-{{ opensearch_package_release_number }}
+  register: opensearch_rpm_check
+  changed_when: no
+  failed_when: no
+  tags: install
+
+- block:
+  - name: Install opensearch-{{ opensearch_major_version }}.x.repo
+    become: yes
+    shell: >-
+      curl -SL 
+      https://artifacts.opensearch.org/releases/bundle/opensearch/{{ opensearch_repo_name }} 
+      -o /etc/yum.repos.d/opensearch-{{ opensearch_major_version }}.x.repo
+    vars:
+      opensearch_repo_name: "{{ opensearch_major_version }}.x/opensearch-{{ opensearch_major_version }}.x.repo"
+    args:
+      creates: /etc/yum.repos.d/opensearch-{{ opensearch_major_version }}.x.repo
+
+  - name: Install OpenSearch {{ opensearch_version }} Package
+    become: yes
+    dnf:
+      name: opensearch-{{ opensearch_version }}-{{ opensearch_package_release_number }}
+    environment:
+      OPENSEARCH_INIITAL_ADMIN_PASSWORD: "{{ opensearch_admin_password }}"
+  when: opensearch_rpm_check.rc != 0
+  tags: install

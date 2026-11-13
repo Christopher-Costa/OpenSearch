@@ -1,0 +1,9 @@
+---
+- name: Install OpenSearch Cluster
+  gather_facts: no
+  hosts: opensearch
+  serial: 10
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - opensearch/server/configuration/update

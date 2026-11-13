@@ -1,0 +1,60 @@
+---
+- name: Install OpenSearch Configuration File
+  become: yes
+  template:
+    src:  templates/opensearch.yml.j2
+    dest: "{{ opensearch_app_directory }}/opensearch.yml"
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  notify: restart_opensearch
+  tags: configure
+
+- name: Install OpenSearch internal_users.yml File
+  become: yes
+  template:
+    src:  templates/internal_users.yml.j2
+    dest: "{{ opensearch_app_directory }}/opensearch-security/internal_users.yml"
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  tags: 
+    - configure
+    - users
+
+- name: Install OpenSearch roles_mapping.yml File
+  become: yes
+  template:
+    src:  templates/roles_mapping.yml.j2
+    dest: "{{ opensearch_app_directory }}/opensearch-security/roles_mapping.yml"
+    owner: opensearch
+    group: opensearch
+    mode: 0600
+  tags:
+    - configure
+    - roles_mapping
+
+- name: Create systemd Overrides Drop-in Directory
+  become: yes
+  file:
+    state: directory
+    path: /usr/lib/systemd/system/opensearch.service.d
+  register: opensearch_systemd_path
+  tags: configure
+
+- name: Install systemd Overrides
+  become: yes
+  template:
+    src: systemd-override.conf.j2
+    dest: "{{ opensearch_systemd_path.path }}/override.conf"
+  notify: restart_opensearch
+  tags: configure
+
+- name: Install OpenSearch Environment
+  become: yes
+  blockinfile:
+    path: /etc/sysconfig/opensearch
+    block: |
+      AWS_EC2_METADATA_DISABLED={{ opensearch_aws_ec2_metadata_disabled }}
+  notify: restart_opensearch
+  tags: configure

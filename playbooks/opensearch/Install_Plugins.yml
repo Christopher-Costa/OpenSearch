@@ -1,0 +1,21 @@
+---
+- name: Install OpenSearch Plugins
+  gather_facts: no
+  hosts: opensearch
+  serial: 10
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - name: opensearch/server/plugin/install
+      vars:
+        opensearch_plugin_name: repository-s3
+  
+    - name: opensearch/server/keystore/add
+      vars:
+        opensearch_keystore_key: s3.client.default.access_key
+        opensearch_keystore_value: "{{ opensearch_s3_access_key }}"
+
+    - name: opensearch/server/keystore/add
+      vars:
+        opensearch_keystore_key: s3.client.default.secret_key
+        opensearch_keystore_value: "{{ opensearch_s3_secret_key }}"

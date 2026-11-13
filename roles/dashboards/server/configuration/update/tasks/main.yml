@@ -1,0 +1,11 @@
+---
+- name: Install Opensearch Dashboards Configuration File
+  become: yes
+  template:
+    src:  templates/opensearch_dashboards.yml.j2
+    dest: "{{ dashboards_app_directory }}/opensearch_dashboards.yml"
+    owner: "{{ dashboards_user }}"
+    group: "{{ dashboards_group }}"
+    mode: 0600
+  notify: restart_dashboards
+  tags: configure

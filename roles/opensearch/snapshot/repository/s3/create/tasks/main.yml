@@ -1,0 +1,23 @@
+---
+- name: Check for Existing Repository '{{ opensearch_snapshot_repo_name }}'
+  include_role:
+    name: opensearch/api/call
+  vars:
+    opensearch_api_method: GET
+    opensearch_api_endpoint: _snapshot/{{ opensearch_snapshot_repo_name }}
+    opensearch_api_status:
+      - 200
+      - 404
+
+- name: Create AWS S3 Snapshot Repository '{{ opensearch_snapshot_repo_name }}'
+  include_role:
+    name: opensearch/api/call
+  vars:
+    opensearch_api_method: PUT
+    opensearch_api_endpoint: _snapshot/{{ opensearch_snapshot_repo_name }}
+    opensearch_api_body:
+      type: s3
+      settings:
+        bucket: "{{ opensearch_snapshot_repo_bucket_name }}"
+        base_path: "{{ opensearch_snapshot_repo_base_path }}"
+  when: opensearch_api_call.status != 200

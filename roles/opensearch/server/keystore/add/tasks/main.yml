@@ -1,0 +1,34 @@
+---
+- name: Validate Inputs
+  ansible.builtin.assert:
+    that:
+      - opensearch_keystore_key is defined
+      - opensearch_keystore_key | length > 0
+      - opensearch_keystore_value is defined
+      - opensearch_keystore_value | length > 0
+    fail_msg: "'opensearch_keystore_key' and/or 'opensearch_keystore_value' not provided."
+    quiet: true
+
+- name: "Check OpenSearch Keystore Entries"
+  become: yes
+  ansible.builtin.command:
+    cmd:  ./opensearch-keystore list
+    chdir: /usr/share/opensearch/bin
+  changed_when: no
+  register: opensearch_keystore_list
+
+- block:
+  - name: "Set '{{ opensearch_keystore_key }}' in OpenSearch Keystore"
+    become: yes
+    ansible.builtin.shell:
+      cmd: echo {{ opensearch_keystore_value }} | ./opensearch-keystore add --force --stdin {{ opensearch_keystore_key }}
+      chdir: /usr/share/opensearch/bin
+
+  - name: Update OpenSearch Keystore Ownership
+    become: yes
+    ansible.builtin.file:
+      path: /etc/opensearch/opensearch.keystore
+      owner: "{{ opensearch_user }}"
+      group: "{{ opensearch_group }}"
+
+  when: opensearch_keystore_key not in opensearch_keystore_list.stdout_lines or opensearch_keystore_overwrite

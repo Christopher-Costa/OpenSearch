@@ -1,0 +1,37 @@
+{
+    "policy": {
+        "description": "Delete frozen data indices after {{ opensearch_ism_delete_age }}.",
+        "default_state": "frozen_state",
+        "states": [
+            {
+                "name": "frozen_state",
+                "actions": [],
+                "transitions": [
+                    {
+                        "state_name": "delete_state",
+                        "conditions": {
+                            "min_index_age": "{{ opensearch_ism_delete_age }}"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "delete_state",
+                "actions": [
+                    {
+                        "delete": {}
+                    }
+                ],
+                "transitions": []
+            }
+        ],
+        "ism_template": [
+            {
+                "index_patterns": [
+                    "remote-{{ opensearch_ism_index_pattern }}"
+                ],
+                "priority": 0
+            }
+        ]
+    }
+}

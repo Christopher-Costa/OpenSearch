@@ -1,0 +1,21 @@
+---
+- name: Validate Inputs
+  ansible.builtin.assert:
+    that:
+      - opensearch_plugin_name is defined
+      - opensearch_plugin_name | length > 0
+    fail_msg: "'opensearch_plugin_name' was not provided."
+    quiet: true
+
+- name: "Check OpenSearch Installed Plugins"
+  become: yes
+  ansible.builtin.command:
+    cmd:  /usr/share/opensearch/bin/opensearch-plugin list
+  changed_when: no
+  register: opensearch_plugin_list
+
+- name: "Install OpenSearch Plugin '{{ opensearch_plugin_name }}'"
+  become: yes
+  ansible.builtin.command:
+    cmd: /usr/share/opensearch/bin/opensearch-plugin install --batch {{ opensearch_plugin_name }}
+  when: opensearch_plugin_name not in opensearch_plugin_list.stdout_lines

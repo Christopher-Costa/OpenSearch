@@ -1,0 +1,8 @@
+---
+- name: Install MinIO Server
+  hosts: minio
+  gather_facts: no
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - name: minio/install

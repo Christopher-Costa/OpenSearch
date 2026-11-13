@@ -1,0 +1,6 @@
+all:
+  children:
+    cert_authority:
+      hosts:
+        certs.costa.lab:
+          ip_address: 10.255.1.10

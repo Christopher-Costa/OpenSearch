@@ -1,0 +1,7 @@
+---
+- name: Update CA Trust Store
+  listen: update_ca_trust
+  become: yes
+  ansible.builtin.command:
+    cmd: update-ca-trust
+  changed_when: yes

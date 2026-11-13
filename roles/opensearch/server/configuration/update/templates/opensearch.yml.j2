@@ -1,0 +1,63 @@
+# ---------- Cluster ----------
+cluster.name: "{{ opensearch_cluster_name }}"
+
+
+# ---------- Node ----------
+node.name: "{{ inventory_hostname }}"
+node.roles: {{ hostvars[inventory_hostname]['node_roles'] | to_json }}
+
+# ---------- Network ---------- 
+network.host: "0.0.0.0"
+network.publish_host: "{{ inventory_hostname }}"
+http.port: 9200
+
+# ---------- Discovery ----------
+discovery.seed_hosts: {{ groups['managers'] | to_json }}
+cluster.initial_master_nodes: {{ groups['managers'] | to_json }}
+
+# ---------- Resources ----------
+bootstrap.memory_lock: true
+
+# ---------- AWS S3 ----------
+s3.client.default.endpoint: {{ opensearch_s3_endpoint }}
+s3.client.default.protocol: {{ opensearch_s3_protocol }}
+s3.client.default.region: {{ opensearch_s3_region }}
+s3.client.default.path_style_access: true
+
+# ---------- Security ----------
+plugins.security.disabled: false
+
+plugins.security.ssl.transport.pemcert_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.cert
+plugins.security.ssl.transport.pemkey_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.key
+plugins.security.ssl.transport.pemtrustedcas_filepath: /etc/pki/tls/certs/ca-bundle.crt
+plugins.security.ssl.transport.enforce_hostname_verification: true
+
+plugins.security.ssl.http.enabled: true
+plugins.security.ssl.http.pemcert_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.cert
+plugins.security.ssl.http.pemkey_filepath: /etc/opensearch/certs/{{ inventory_hostname }}.key
+plugins.security.ssl.http.pemtrustedcas_filepath: /etc/pki/tls/certs/ca-bundle.crt
+
+plugins.security.allow_default_init_securityindex: true
+plugins.security.authcz.admin_dn:
+  - '{{ "CN=opensearch-admin" +
+        ((",OU=" + cert_subject_OU) if cert_subject_OU is defined else "") +
+        ((",O=" + cert_subject_O) if cert_subject_O is defined else "") +
+        ((",L=" + cert_subject_L) if cert_subject_L is defined else "") +
+        ((",ST=" + cert_subject_ST) if cert_subject_ST is defined else "") +
+        ((",C=" + cert_subject_C) if cert_subject_C is defined  else "")
+     }}'
+plugins.security.nodes_dn:
+{% for host in groups['opensearch'] %}
+  - '{{ "CN=" + host +
+        ((",OU=" + cert_subject_OU) if cert_subject_OU is defined else "") +
+        ((",O=" + cert_subject_O) if cert_subject_O is defined else "") +
+        ((",L=" + cert_subject_L) if cert_subject_L is defined else "") +
+        ((",ST=" + cert_subject_ST) if cert_subject_ST is defined else "") +
+        ((",C=" + cert_subject_C) if cert_subject_C is defined  else "")
+     }}'
+{% endfor %}
+
+plugins.security.audit.type: internal_opensearch
+plugins.security.enable_snapshot_restore_privilege: true
+plugins.security.check_snapshot_restore_write_privileges: true
+plugins.security.restapi.roles_enabled: ["all_access", "security_rest_api_access"]

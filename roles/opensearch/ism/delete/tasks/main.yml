@@ -1,0 +1,18 @@
+---
+- name: Check for Existing ISM Policy '{{ opensearch_ism_policy_name }}'
+  include_role:
+    name: opensearch/api/call
+  vars:
+    opensearch_api_method: GET
+    opensearch_api_endpoint: _plugins/_ism/policies/{{ opensearch_ism_policy_name }}
+    opensearch_api_status:
+      - 200
+      - 404
+
+- name: Delete ISM Policy '{{ opensearch_ism_policy_name }}'
+  include_role:
+    name: opensearch/api/call
+  vars:
+    opensearch_api_method: DELETE
+    opensearch_api_endpoint: _plugins/_ism/policies/{{ opensearch_ism_policy_name }}
+  when: opensearch_api_call.status == 200

@@ -1,0 +1,63 @@
+all:
+  children:
+    opensearch:
+      children:
+        managers:
+          hosts:
+            opensearch-cm01.costa.lab:
+              ip_address: 10.255.2.1
+            opensearch-cm02.costa.lab:
+              ip_address: 10.255.2.2
+            opensearch-cm03.costa.lab:
+              ip_address: 10.255.2.3
+          vars:
+            node_roles: 
+              - cluster_manager
+
+        data:
+          hosts:
+            opensearch-data01.costa.lab:
+              ip_address: 10.255.2.10
+            opensearch-data02.costa.lab:
+              ip_address: 10.255.2.11
+            opensearch-data03.costa.lab:
+              ip_address: 10.255.2.12
+          vars:
+            node_roles: 
+              - data
+               
+        warm:
+          hosts:
+            opensearch-warm01.costa.lab:
+              ip_address: 10.255.2.20
+            opensearch-warm02.costa.lab:
+              ip_address: 10.255.2.21
+            opensearch-warm03.costa.lab:
+              ip_address: 10.255.2.22
+          vars:
+            node_roles: 
+              - warm
+
+        coordinator:
+          hosts:
+            opensearch-coord01.costa.lab:
+              ip_address: 10.255.2.30
+          vars:
+            node_roles: 
+              - coordinating_only
+
+    dashboards:
+      hosts:
+        dashboards.costa.lab:
+          ip_address: 10.255.2.100
+
+  vars:
+    opensearch_version: 3.8.0
+    opensearch_admin_password: urkU$dPCsDFk1q#bR3UI
+    opensearch_cluster_name: arkime
+    opensearch_host_url: "{{ 'https://' + inventory_hostname + ':9200' }}"
+
+    dashboards_server_name: dashboards.costa.lab
+    #opensearch_dashboards_username: dashboards-server
+    opensearch_dashboards_username: kibanaserver
+    opensearch_dashboards_password: RcMeN7Myo4ECJyRE?Poq

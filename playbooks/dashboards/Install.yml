@@ -1,0 +1,8 @@
+---
+- name: Install OpenSearch Dashboards
+  gather_facts: no
+  hosts: dashboards
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - dashboards/server/install

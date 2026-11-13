@@ -1,0 +1,28 @@
+---
+- name: Install Certificate Authority
+  hosts: cert_authority
+  gather_facts: no
+  vars_files:
+    - ../../variables/lab.yml
+  tasks:
+    - include_role:
+        name: certificate/client/create
+      vars:
+        common_name: opensearch-admin
+
+    - include_role:
+        name: certificate/server/create
+      loop_control:
+        loop_var: common_name
+      loop:
+         - opensearch-cm01.costa.lab
+         - opensearch-cm02.costa.lab
+         - opensearch-cm03.costa.lab
+         - opensearch-data01.costa.lab
+         - opensearch-data02.costa.lab
+         - opensearch-data03.costa.lab
+         - opensearch-warm01.costa.lab
+         - opensearch-warm02.costa.lab
+         - opensearch-warm03.costa.lab
+         - opensearch-coord01.costa.lab
+         - dashboards.costa.lab

@@ -1,0 +1,29 @@
+---
+- name: Check Installed Packages
+  shell: >-
+    rpm -qa opensearch-dashboards
+    | grep -i opensearch-dashboards-{{ dashboards_version }}-{{ dashboards_package_release_number }}
+  register: dashboards_rpm_check
+  changed_when: no
+  failed_when: no
+  tags: install
+
+- block:
+  - name: Install opensearch-dashboards-{{ dashboards_major_version }}.x.repo
+    become: yes
+    shell: >-
+      curl -SL 
+      https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/{{ dashboards_repo_name }}
+      -o /etc/yum.repos.d/opensearch-dashboards-{{ dashboards_major_version }}.x.repo
+    vars:
+      dashboards_repo_name: "{{ dashboards_major_version }}.x/opensearch-dashboards-{{ dashboards_major_version }}.x.repo"
+    args:
+      creates: /etc/yum.repos.d/opensearch-dashboards-{{ dashboards_major_version }}.x.repo
+
+  - name: Install OpenSearch Dashboards {{ dashboards_version }} Package
+    become: yes
+    dnf:
+      name: opensearch-dashboards-{{ dashboards_version }}-{{ dashboards_package_release_number }}
+
+  when: dashboards_rpm_check.rc != 0
+  tags: install

@@ -1,0 +1,57 @@
+---
+- name: Check Installed Packages
+  ansible.builtin.command:
+    cmd: rpm -q aistor
+  register: minio_rpm_check
+  changed_when: no
+  failed_when: no
+
+- name: Install MinIO AIStor RPM package
+  become: yes
+  ansible.builtin.dnf:
+    name: "{{ minio_package_url }}"
+    state: present
+    disable_gpg_check: true
+  when: minio_rpm_check.rc != 0
+
+- name: Create MinIO Application Directory
+  become: yes
+  ansible.builtin.file:
+    state: directory
+    path: "{{ minio_app_directory }}"
+    owner: "{{ minio_user }}"
+    group: "{{ minio_group }}"
+
+- name: Create MinIO Data Directory
+  become: yes
+  ansible.builtin.file:
+    state: directory
+    path: "{{ minio_data_directory }}"
+    owner: "{{ minio_user }}"
+    group: "{{ minio_group }}"
+
+- name: Create MinIO License File
+  become: yes
+  ansible.builtin.copy:
+    content: "{{ minio_license_key }}"
+    dest: "{{ minio_app_directory }}/minio.license"
+    owner: minio-user
+    group: minio-user
+
+- name: Configure MinIO Environment
+  become: yes
+  ansible.builtin.blockinfile:
+    path: /etc/default/minio
+    owner: "{{ minio_user }}"
+    group: "{{ minio_group }}"
+    marker: "# {mark} ANSIBLE MANAGED BLOCK - MINIO ENVIRONMENT"
+    block: |
+      MINIO_LICENSE="/opt/minio/minio.license"
+      MINIO_VOLUMES="{{ minio_data_directory }}"
+
+- name: Enable and Start the MinIO service
+  become: yes
+  ansible.builtin.systemd_service:
+    name: minio.service
+    enabled: yes
+    state: started

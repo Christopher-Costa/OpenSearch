@@ -1,0 +1,62 @@
+---
+- name: Create Certificate Authority Root Path
+  become: yes
+  ansible.builtin.file:
+    path: "{{ ca_root_path }}"
+    state: directory
+
+- name: Create Certificates Directories
+  become: yes
+  ansible.builtin.file:
+    path: "{{ ca_root_path }}/{{ item }}"
+    state: directory
+  loop:
+    - client
+    - server
+
+- name: Install Cryptography Packages
+  become: yes
+  ansible.builtin.dnf:
+    name: 
+      - python3-cryptography
+      - openssl
+    state: present
+
+- name: Generate Private Key
+  become: yes
+  community.crypto.openssl_privatekey:
+    path: "{{ ca_root_path }}/{{ inventory_hostname }}.key"
+    size: "{{ ca_private_key_size }}"
+    type: "{{ ca_private_key_type }}"
+
+- name: Create CSR for Certificate Authority
+  become: yes
+  community.crypto.openssl_csr_pipe:
+    privatekey_path: "{{ ca_root_path }}/{{ inventory_hostname }}.key"
+    country_name: "{{ cert_subject_C | default(omit) }}"
+    state_or_province_name: "{{ cert_subject_ST | default(omit) }}"
+    locality_name: "{{ cert_subject_L | default(omit) }}"
+    organization_name: "{{ cert_subject_O | default(omit) }}"
+    organizational_unit_name: "{{ cert_subject_OU | default(omit) }}"
+    common_name: "{{ inventory_hostname }}"
+    subject_alt_name:
+      - "DNS:{{ inventory_hostname }}"
+    basic_constraints:
+      - "CA:TRUE"
+      - "pathlen:0"
+    basic_constraints_critical: true
+    key_usage:
+      - keyCertSign
+      - cRLSign
+    key_usage_critical: true
+  changed_when: no
+  register: certificate_authority_csr
+
+- name: Generate CA Certificate
+  become: yes
+  community.crypto.x509_certificate:
+    path: "{{ ca_root_path }}/{{ inventory_hostname }}.cert"
+    privatekey_path: "{{ ca_root_path }}/{{ inventory_hostname }}.key"
+    provider: selfsigned
+    selfsigned_not_after: "+{{ ca_cert_expire_days }}d"
+    csr_content: "{{ certificate_authority_csr.csr }}"

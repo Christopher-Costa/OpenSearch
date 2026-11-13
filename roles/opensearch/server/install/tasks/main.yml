@@ -1,0 +1,27 @@
+---
+- include_tasks: tune_linux.yml
+  tags: tune
+
+- include_tasks: install_software.yml
+  tags: install
+
+- include_role:
+    name: certificate/authority/trust
+    apply:
+      tags: certs
+  tags: certs
+
+- include_tasks: install_certificates.yml
+  tags: certs
+
+- include_role:
+    name: opensearch/server/configuration/update
+    apply:
+      tags: configure
+  tags: configure
+
+- include_tasks: start.yml
+  tags: start
+
+- include_tasks: update_users.yml
+  tags: update

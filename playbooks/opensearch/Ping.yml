@@ -1,0 +1,6 @@
+---
+- name: Reachability Test
+  hosts: all
+  gather_facts: no
+  tasks:
+    - ping:

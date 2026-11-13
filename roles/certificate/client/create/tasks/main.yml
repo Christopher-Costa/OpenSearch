@@ -1,0 +1,39 @@
+---
+- name: Create Directory for Client Certificate
+  become: yes
+  file:
+    path: "{{ ca_root_path }}/client/{{ common_name }}"
+    state: directory
+  register: certificate_directory
+
+- name: Generate Private Key for Client '{{ common_name }}'
+  become: yes
+  community.crypto.openssl_privatekey:
+    path: "{{ certificate_directory.path }}/{{ common_name }}.key"
+    size: "{{ cert_key_size }}"
+    type: RSA
+    format: pkcs8
+
+- name: Create CSR for Client '{{ common_name }}'
+  become: yes
+  community.crypto.openssl_csr_pipe:
+    privatekey_path: "{{ certificate_directory.path }}/{{ common_name }}.key"
+    country_name: "{{ cert_subject_C | default(omit) }}"
+    state_or_province_name: "{{ cert_subject_ST | default(omit) }}"
+    locality_name: "{{ cert_subject_L | default(omit) }}"
+    organization_name: "{{ cert_subject_O | default(omit) }}"
+    organizational_unit_name: "{{ cert_subject_OU | default(omit) }}"
+    common_name: "{{ common_name }}"
+  changed_when: no
+  register: certificate_csr
+
+- name: Create CA Signed Certificate for Client '{{ common_name }}'
+  become: yes
+  community.crypto.x509_certificate:
+    path: "{{ certificate_directory.path }}/{{ common_name }}.cert"
+    csr_content: "{{ certificate_csr.csr }}"
+    provider: ownca
+    ownca_path: "{{ ca_root_path }}/{{ inventory_hostname }}.cert"
+    ownca_privatekey_path: "{{ ca_root_path }}/{{ inventory_hostname }}.key"
+    ownca_not_after: "+{{ cert_expire_days }}d"
+    ownca_digest: "{{ cert_digest }}"

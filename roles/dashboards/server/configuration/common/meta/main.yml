@@ -1,0 +1,3 @@
+---
+dependencies:
+  - role: dashboards/server/common

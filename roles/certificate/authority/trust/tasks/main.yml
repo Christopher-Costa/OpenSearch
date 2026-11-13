@@ -1,0 +1,6 @@
+- name: Copy CA Certificate to Trust Anchors
+  become: yes
+  ansible.builtin.copy:
+    src: "{{ ca_certificate_src_path }}/{{ ca_certificate_name }}"
+    dest: "/etc/pki/ca-trust/source/anchors/{{ ca_certificate_name }}"
+  notify: update_ca_trust

@@ -1,0 +1,4 @@
+opensearch_api_endpoint: _cluster/health
+opensearch_api_method: GET
+opensearch_api_status: 200
+opensearch_api_user: admin

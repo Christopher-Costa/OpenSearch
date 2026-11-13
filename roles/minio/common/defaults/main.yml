@@ -1,0 +1,6 @@
+minio_package_url: https://dl.min.io/aistor/minio/release/linux-arm64/aistor-20260919170525.0.0-1.aarch64.rpm
+
+minio_app_directory: /opt/minio
+minio_data_directory: /data
+minio_user: minio-user
+minio_group: minio-user

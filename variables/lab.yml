@@ -1,0 +1,45 @@
+# ---------- OpenSearch Variables ----------
+opensearch_version: 3.9.0
+opensearch_admin_password: admin
+opensearch_cluster_name: arkime
+
+opensearch_s3_endpoint: "{{ minio_protocol }}://{{ minio_server_name }}:9000"
+opensearch_s3_protocol: "{{ minio_protocol }}"
+opensearch_s3_region: us-east-1
+opensearch_s3_access_key: jGsk891jGjzYMkpRkdtE
+opensearch_s3_secret_key: Bpo7eRNmIlMXnXkLY738iuESkjuqNjuwyUqydtMn
+
+# ---------- OpenSearch Snapshots Variables ----------
+
+opensearch_snapshot_repo_name: searchable-snapshots
+opensearch_snapshot_repo_bucket_name: opensearch
+opensearch_snapshot_repo_base_path: snapshots
+
+opensearch_api_host: "{{ hostvars[groups['coordinator'][0]]['opensearch_host_url'] }}"
+opensearch_api_password: "{{ opensearch_admin_password }}"
+
+# ---------- Opensearch ISM Variables ------
+opensearch_ism_template_name: hot-to-frozen-to-delete
+opensearch_ism_policy_name: hot-to-frozen-{{ opensearch_ism_frozen_age }}-to-delete-{{ opensearch_ism_delete_age }}
+opensearch_ism_frozen_age: 5m
+opensearch_ism_delete_age: 4h
+opensearch_ism_index_pattern: test-*
+
+# ---------- Dashboards Variables ----------
+dashboards_server_name: dashboards.costa.lab
+dashboards_username: kibanaserver
+dashboards_password: kibanaserver
+
+#---------- Certificates Variables ----------
+cert_subject_O: Costa
+cert_subject_OU: Lab
+
+certificates_src_path: "{{ playbook_dir }}/files"
+ca_certificate_src_path: "{{ certificates_src_path }}/cert-authority"
+ca_certificate_name: certs.costa.lab.cert
+
+#---------- MinIO Variables ----------
+minio_server_name: minio.costa.lab
+minio_protocol: http
+minio_ip_address: 10.255.1.20
+minio_license_key: eyJhbGciOiJFUzM4NCIsInR5cCI6IkpXVCJ9.eyJhaWQiOjAsImNhcCI6MCwiZmVhdHVyZXMiOlsiT2JqZWN0cyIsIlRhYmxlcyJdLCJpYXQiOjEuNzkzNzMxMjIyODg4MzkzMjJlOSwiaXNzIjoic3VibmV0QG1pbi5pbyIsImxpZCI6IjFiNmNiZDM0LTE1OWYtNGRiMi04ZTFiLTc5OTkzYWM5YTcwYSIsIm5vZGVzIjoxLCJvcmciOiIiLCJwbGFuIjoiRlJFRSIsInByb2R1Y3QiOiJBSVN0b3IiLCJzdWIiOiJjaGNvc3RhNzVAaG90bWFpbC5jb20iLCJ0cmlhbCI6ZmFsc2UsInZlciI6MX0.dyU6XHWbBHhxakg8UpYGjgkaQ8pJJc9bSK_vQWlwywxjtN_H2PANp0GxrXx2hArq5_aZftJfX9FSHSBxvPkeYo4W4MTosy_Gb2X-qxqfnRsXiVvcBCIryMUJkALEZ30-
