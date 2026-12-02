@@ -1,0 +1,9 @@
+---
+- name: Install OpenSearch Cluster
+  gather_facts: no
+  hosts: arkime
+  serial: 10
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - certificate/authority/trust

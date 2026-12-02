@@ -1,0 +1,9 @@
+---
+- name: Create Snapshot Repository
+  gather_facts: no
+  hosts: localhost
+  serial: 10
+  vars_files:
+    - ../../variables/lab.yml
+  roles:
+    - name: opensearch/index/template/create

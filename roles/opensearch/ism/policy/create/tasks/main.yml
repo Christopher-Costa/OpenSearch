@@ -15,6 +15,7 @@
   vars:
     opensearch_api_method: PUT
     opensearch_api_endpoint: _plugins/_ism/policies/{{ opensearch_ism_policy_name }}
-    opensearch_api_body: "{{ lookup('template', 'templates/' + opensearch_ism_template_name + '.json.j2') }}"
+    #opensearch_api_body: "{{ lookup('template', 'templates/' + opensearch_ism_template_name + '.json.j2') }}"
+    opensearch_api_body: "{{ opensearch_ism_policy | to_json }}"
     opensearch_api_status: 201
   when: opensearch_api_call.status != 200

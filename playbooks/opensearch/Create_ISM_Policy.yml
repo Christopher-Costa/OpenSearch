@@ -7,8 +7,8 @@
     - ../../variables/lab.yml
   roles:
     - name: opensearch/ism/create
-      opensearch_ism_template_name: hot-to-frozen
-      opensearch_ism_policy_name: hot-to-frozen-{{ opensearch_ism_frozen_age }}
+      opensearch_ism_template_name: hot-to-warm-to-frozen
+      opensearch_ism_policy_name: hot-to-warm-{{ opensearch_ism_warm_age}}-to-frozen-{{ opensearch_ism_frozen_age }}
 
     - name: opensearch/ism/create
       opensearch_ism_template_name: frozen-to-delete

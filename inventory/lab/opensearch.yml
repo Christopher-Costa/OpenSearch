@@ -15,13 +15,27 @@ all:
               - cluster_manager
 
         data:
-          hosts:
-            opensearch-data01.costa.lab:
-              ip_address: 10.255.2.10
-            opensearch-data02.costa.lab:
-              ip_address: 10.255.2.11
-            opensearch-data03.costa.lab:
-              ip_address: 10.255.2.12
+          children:
+            data_hot:
+              hosts:
+                opensearch-data01.costa.lab:
+                  ip_address: 10.255.2.10
+                opensearch-data02.costa.lab:
+                  ip_address: 10.255.2.11
+                opensearch-data03.costa.lab:
+                  ip_address: 10.255.2.12
+              vars:
+                node_temp: hot
+            data_warm:
+              hosts:
+                opensearch-data11.costa.lab:
+                  ip_address: 10.255.2.13
+                opensearch-data12.costa.lab:
+                  ip_address: 10.255.2.14
+                opensearch-data13.costa.lab:
+                  ip_address: 10.255.2.15
+              vars:
+                node_temp: warm
           vars:
             node_roles: 
               - data
@@ -37,6 +51,7 @@ all:
           vars:
             node_roles: 
               - warm
+            node_temp: frozen
 
         coordinator:
           hosts:

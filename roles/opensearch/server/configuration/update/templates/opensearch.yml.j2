@@ -4,7 +4,10 @@ cluster.name: "{{ opensearch_cluster_name }}"
 
 # ---------- Node ----------
 node.name: "{{ inventory_hostname }}"
-node.roles: {{ hostvars[inventory_hostname]['node_roles'] | to_json }}
+node.roles: {{ node_roles | to_json }}
+{% if node_temp is defined %}
+node.attr.temp: {{ node_temp }}
+{% endif %}
 
 # ---------- Network ---------- 
 network.host: "0.0.0.0"
@@ -61,3 +64,4 @@ plugins.security.audit.type: internal_opensearch
 plugins.security.enable_snapshot_restore_privilege: true
 plugins.security.check_snapshot_restore_write_privileges: true
 plugins.security.restapi.roles_enabled: ["all_access", "security_rest_api_access"]
+

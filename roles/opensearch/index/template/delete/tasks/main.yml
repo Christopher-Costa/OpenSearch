@@ -1,0 +1,20 @@
+---
+- name: Check for Existing Index Template '{{ opensearch_index_template_name }}'
+  include_role:
+    name: opensearch/api/call
+  vars:
+    opensearch_api_method: GET
+    opensearch_api_endpoint: _index_template/{{ opensearch_index_template_name }}
+    opensearch_api_status:
+      - 200
+      - 404
+
+- name: Create Index Template '{{ opensearch_index_template_name }}'
+  include_role:
+    name: opensearch/api/call
+  vars:
+    opensearch_api_method: DELETE
+    opensearch_api_endpoint: _index_template/{{ opensearch_index_template_name }}
+    opensearch_api_body: "{{ opensearch_index_template }}"
+    opensearch_api_status: 200
+  when: opensearch_api_call.status == 200

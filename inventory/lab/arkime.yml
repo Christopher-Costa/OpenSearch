@@ -1,0 +1,6 @@
+all:
+  children:
+    arkime:
+      hosts:
+        arkime.costa.lab:
+          ip_address: 10.255.3.1

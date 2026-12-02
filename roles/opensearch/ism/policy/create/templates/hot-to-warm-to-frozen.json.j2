@@ -1,0 +1,86 @@
+{
+    "policy": {
+        "description": "Roll hot data over to warm after {{ opensearch_ism_warm_age }} and to searchable snapshots after {{ opensearch_ism_frozen_age }}.",
+        "default_state": "hot_state",
+        "states": [
+            {
+                "name": "hot_state",
+                "actions": [
+                    {
+                      "allocation": {
+                        "require": {
+                          "temp": "hot"
+                        }
+                      }
+                    }
+                ],
+                "transitions": [
+                    {
+                        "state_name": "warm_state",
+                        "conditions": {
+                            "min_index_age": "{{ opensearch_ism_warm_age }}"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "warm_state",
+                "actions": [
+                    {
+                      "allocation": {
+                        "require": {
+                          "temp": "warm"
+                        }
+                      }
+                    }
+                ],
+                "transitions": [
+                    {
+                        "state_name": "frozen_state",
+                        "conditions": {
+                            "min_index_age": "{{ opensearch_ism_frozen_age }}"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "frozen_state",
+                "actions": [
+                    {
+                      "allocation": {
+                        "require": {
+                          "temp": "frozen"
+                        }
+                      }
+                    },
+                    {
+                        "snapshot": {
+                            "repository": "{{ opensearch_snapshot_repo_name }}",
+                            "snapshot": "{{ '{{ctx.index}}' }}"
+                        }
+                    },
+                    {
+                        "convert_index_to_remote": {
+                            "repository": "{{ opensearch_snapshot_repo_name }}",
+                            "snapshot": "{{ '{{ctx.index}}' }}",
+                            "include_aliases": false,
+                            "ignore_index_settings": "",
+                            "number_of_replicas": 0,
+                            "delete_original_index": true,
+                            "rename_pattern": "remote_$1"
+                        }
+                    }
+             	],
+                "transitions": []
+            }
+        ],
+        "ism_template": [
+            {
+                "index_patterns": [
+                    "{{ opensearch_ism_index_pattern }}"
+                ],
+                "priority": 0
+            }
+        ]
+    }
+}
